@@ -1,0 +1,18 @@
+[package]
+name = "telegram-client"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[features]
+testing = []
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+ureq = { version = "3.5.0", default-features = false, features = ["rustls"] }
+
+[[test]]
+name = "api"
+required-features = ["testing"]
