@@ -2,10 +2,11 @@
 //! answer commands and buttons, over HTTPS with `ureq` and rustls, blocking, and the text helpers such a bot needs. No
 //! error this crate gives carries the bot's token, which reads `<bot_token>` wherever it would appear.
 
-use std::{fmt, time::Duration};
+use std::{fmt, sync::Arc, time::Duration};
 
 use serde::{Deserialize, Serialize};
 use ureq::Agent;
+use ureq::tls::{TlsConfig, TlsProvider};
 
 /// A fake Bot API for tests, with the feature `testing`.
 #[cfg(feature = "testing")]
@@ -345,16 +346,22 @@ impl Bot {
     }
 
     /// Posts `form` to `method` and gives the body of a 200 answer, waiting at most `timeout`; the token is taken out of
-    /// every error, an echo of it in a refusal's body included.
+    /// every error, an echo of it in a refusal's body included. TLS is rustls with its `ring` provider, given to ureq
+    /// here, so that no program using this crate needs aws-lc-rs.
     fn call(
         &self,
         method: &str,
         form: &[(&str, &str)],
         timeout: Duration,
     ) -> Result<String, ApiError> {
+        let tls = TlsConfig::builder()
+            .provider(TlsProvider::Rustls)
+            .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::ring::default_provider()))
+            .build();
         let agent: Agent = Agent::config_builder()
             .timeout_global(Some(timeout))
             .http_status_as_error(false)
+            .tls_config(tls)
             .build()
             .into();
         let url = format!("{}/bot{}/{method}", self.api_url, self.token);

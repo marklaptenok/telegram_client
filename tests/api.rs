@@ -311,3 +311,24 @@ fn commands_are_set_for_one_chat_or_for_all() {
         ])
     );
 }
+
+#[test]
+fn an_https_call_reaches_tls_with_a_provider() {
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let address = listener.local_addr().unwrap();
+    std::thread::spawn(move || {
+        for stream in listener.incoming().flatten() {
+            drop(stream);
+        }
+    });
+    let bot = Bot::new(format!("https://{address}"), "123:secret");
+    let answer = std::panic::catch_unwind(|| bot.get_me());
+    match answer {
+        Ok(Err(ApiError::Transport(error))) => {
+            assert!(!error.contains("CryptoProvider"), "{error}");
+            assert!(!error.contains("123:secret"), "{error}");
+        }
+        Ok(other) => panic!("not a transport error: {other:?}"),
+        Err(_) => panic!("the call panicked, as without a TLS provider"),
+    }
+}

@@ -1,6 +1,6 @@
 # telegram-client
 
-A small Rust library for talking to people through a Telegram bot. It calls the Bot API over HTTPS with `ureq` and rustls, blocking, so an async program runs it on a thread of its own or with `spawn_blocking`. Rust links it statically into each program, as any library crate.
+A small Rust library for talking to people through a Telegram bot. It calls the Bot API over HTTPS with `ureq` and rustls, with rustls's `ring` provider and the web PKI's roots from `webpki-roots`, so that it brings no aws-lc-rs, blocking, so an async program runs it on a thread of its own or with `spawn_blocking`. Rust links it statically into each program, as any library crate.
 
 ## What it offers
 
@@ -37,5 +37,7 @@ telegram-client = { git = "https://github.com/marklaptenok/telegram_client", rev
 cargo test --features testing
 cargo clippy --all-targets --features testing -- -D warnings
 cargo clippy --lib --features testing -- -D warnings -D missing_docs -D clippy::missing_docs_in_private_items
+cargo tree -i aws-lc-rs
 ```
+The last one must find no such package.
 Every item, private ones included, carries rustdoc.
