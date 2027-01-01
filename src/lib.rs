@@ -1,6 +1,6 @@
-//! Talking to people through a Telegram bot: the Bot API's calls that health.bigologn and the CollaboARTive LaTeX
-//! server make, over HTTPS with `ureq` and rustls, blocking, and the text helpers both need. No error this crate gives
-//! carries the bot's token, which reads `<bot_token>` wherever it would appear.
+//! Talking to people through a Telegram bot: the Bot API's calls a program makes to send messages, read updates and
+//! answer commands and buttons, over HTTPS with `ureq` and rustls, blocking, and the text helpers such a bot needs. No
+//! error this crate gives carries the bot's token, which reads `<bot_token>` wherever it would appear.
 
 use std::{fmt, time::Duration};
 
@@ -211,7 +211,7 @@ pub struct Command {
 
 /// Reading a command.
 impl Command {
-    /// `/start abc`, `/log@health_bot 5` or plain `log 5` as a name and its arguments; none for a text without words or
+    /// `/start abc`, `/log@example_bot 5` or plain `log 5` as a name and its arguments; none for a text without words or
     /// with only a `/`.
     pub fn parse(text: &str) -> Option<Command> {
         let mut words = text.split_whitespace();

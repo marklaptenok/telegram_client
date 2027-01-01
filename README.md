@@ -1,6 +1,6 @@
 # telegram-client
 
-A small Rust library for talking to people through a Telegram bot, shared by health.bigologn and the CollaboARTive LaTeX server. It calls the Bot API over HTTPS with `ureq` and rustls, blocking, so an async program runs it on a thread of its own or with `spawn_blocking`. Rust links it statically into each program, as any library crate.
+A small Rust library for talking to people through a Telegram bot. It calls the Bot API over HTTPS with `ureq` and rustls, blocking, so an async program runs it on a thread of its own or with `spawn_blocking`. Rust links it statically into each program, as any library crate.
 
 ## What it offers
 
@@ -23,13 +23,13 @@ A small Rust library for talking to people through a Telegram bot, shared by hea
 
 ```toml
 [dependencies]
-telegram-client = { path = "<path to>/telegram_client" }
+telegram-client = { git = "https://github.com/marklaptenok/telegram_client", rev = "<commit>" }
 
 [dev-dependencies]
-telegram-client = { path = "<path to>/telegram_client", features = ["testing"] }
+telegram-client = { git = "https://github.com/marklaptenok/telegram_client", rev = "<commit>", features = ["testing"] }
 ```
 
-Once the repository is published, a program can depend on it by `git` and `rev` instead, so that its own release builds pin the library's commit.
+`rev` pins the library's commit, so that a program's release builds always take the same code. A checkout beside the program can be used with `path = "<path to>/telegram_client"` instead.
 
 ## Testing
 
@@ -38,4 +38,4 @@ cargo test --features testing
 cargo clippy --all-targets --features testing -- -D warnings
 cargo clippy --lib --features testing -- -D warnings -D missing_docs -D clippy::missing_docs_in_private_items
 ```
-Every item, private ones included, carries rustdoc, as in the CollaboARTive LaTeX server.
+Every item, private ones included, carries rustdoc.
